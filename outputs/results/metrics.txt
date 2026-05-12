@@ -1,0 +1,38 @@
+BIKE SHARING DEMAND — MODEL EVALUATION
+============================================================
+
+Model: DecisionTreeRegressor(max_depth=12, min_samples_leaf=5)
+Task : Regression (predict hourly bike rentals)
+
+HEADLINE METRICS (on the original rentals scale)
+------------------------------------------------------------
+MAE       : 34.374
+MSE       : 3274.328
+RMSE      : 57.222
+R-squared : 0.8962
+
+TOP 15 FEATURE IMPORTANCES
+------------------------------------------------------------
+  hr_cos                     0.3972
+  hr_sin                     0.3698
+  temp                       0.0639
+  workingday                 0.0569
+  yr                         0.0285
+  atemp                      0.0166
+  season_4                   0.0138
+  weathersit_3               0.0114
+  hum                        0.0114
+  mnth_cos                   0.0073
+  is_rush_hour               0.0064
+  mnth_sin                   0.0063
+  windspeed                  0.0030
+  weekday_5                  0.0029
+  weekday_6                  0.0013
+
+PLAIN-ENGLISH INTERPRETATION
+------------------------------------------------------------
+On average, the model is off by about 34 bikes per hour (MAE). The R-squared of 0.8962 means the model explains roughly 89.6% of the variance in hourly rentals. Hour of day, temperature, and the working-day flag are the strongest signals — rentals peak at the morning and evening commute on working days but follow one big mid-day hump on weekends, and warm dry weather lifts demand across the board.
+
+DID THE MODEL MAKE MANY MISTAKES? RMSE is 57.2, larger than MAE because squaring punishes the few hours where we are off by 100+ bikes (rare extreme demand spikes are the hardest to predict).
+
+WHAT COULD IMPROVE IT: Random Forest or Gradient Boosting would likely beat a single tree (less variance, better at extreme spikes). Adding lag features (rentals in the previous hour, previous day same-hour) would inject memory and probably lift R^2 well above 0.9. A real production system would also incorporate live weather forecasts and special-event calendars.
